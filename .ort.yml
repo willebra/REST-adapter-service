@@ -1,4 +1,37 @@
 ---
+package_configurations:
+- id: "Maven:org.niis.xrd4j:client:0.8.0"
+  path_excludes:
+  - pattern: "META-INF/3RD-PARTY-NOTICES.txt"
+    reason: "OTHER"
+    comment: "Third-party license notices bundled by NIIS inside the xrd4j JAR. These
+      describe components used by xrd4j itself and do not affect this project's license
+      obligations."
+
+- id: "Maven:org.niis.xrd4j:common:0.8.0"
+  path_excludes:
+  - pattern: "META-INF/3RD-PARTY-NOTICES.txt"
+    reason: "OTHER"
+    comment: "Third-party license notices bundled by NIIS inside the xrd4j JAR. These
+      describe components used by xrd4j itself and do not affect this project's license
+      obligations."
+
+- id: "Maven:org.niis.xrd4j:rest:0.8.0"
+  path_excludes:
+  - pattern: "META-INF/3RD-PARTY-NOTICES.txt"
+    reason: "OTHER"
+    comment: "Third-party license notices bundled by NIIS inside the xrd4j JAR. These
+      describe components used by xrd4j itself and do not affect this project's license
+      obligations."
+
+- id: "Maven:org.niis.xrd4j:server:0.8.0"
+  path_excludes:
+  - pattern: "META-INF/3RD-PARTY-NOTICES.txt"
+    reason: "OTHER"
+    comment: "Third-party license notices bundled by NIIS inside the xrd4j JAR. These
+      describe components used by xrd4j itself and do not affect this project's license
+      obligations."
+
 excludes:
   paths:
   - pattern: "3RD-PARTY-NOTICES.txt"
@@ -47,6 +80,81 @@ excludes:
     comment: "Packages for development only."
 
 resolutions:
+  vulnerabilities:
+    - id: "GHSA-95jq-rwvf-vjx4"
+      reason: "INEFFECTIVE_VULNERABILITY"
+      comment: "CLIENT_CERT authentication bypass in Apache Tomcat. Exploitable only
+        when server-side TLS with client certificate authentication is configured
+        (server.ssl.client-auth); this application has no server.ssl.* configuration
+        and runs HTTP-only on port 8080, so the vulnerable code path is never reached."
+
+    - id: "CVE-2025-41249"
+      reason: "INEFFECTIVE_VULNERABILITY"
+      comment: "Spring Framework annotation detection bypass leading to improper
+        authorization. Exploitable only when Spring Security's @EnableMethodSecurity
+        is used with security annotations on methods in a generic superclass or
+        interface; this application has no Spring Security dependency and no
+        method-level security, so the vulnerable annotation resolution code path
+        is never reached."
+
+    - id: "GHSA-jmp9-x22r-554x"
+      reason: "INEFFECTIVE_VULNERABILITY"
+      comment: "Spring Framework annotation detection bypass leading to improper
+        authorization. Exploitable only when Spring Security's @EnableMethodSecurity
+        is used with security annotations on methods in a generic superclass or
+        interface; this application has no Spring Security dependency and no
+        method-level security, so the vulnerable annotation resolution code path
+        is never reached."
+
+    - id: "GHSA-72hv-8253-57qq"
+      reason: "INEFFECTIVE_VULNERABILITY"
+      comment: "Jackson-core number length constraint bypass in the non-blocking async
+        JSON parser, potentially causing denial of service. Exploitable only when
+        Jackson's async (non-blocking) parser is in use; this application uses
+        synchronous Spring MVC with no WebFlux or reactive stack, so the async
+        parser code path is never reached."
+
+    - id: "GHSA-mgp5-rv84-w37q"
+      reason: "INEFFECTIVE_VULNERABILITY"
+      comment: "Apache Tomcat OCSP certificate revocation check bypass allowing revoked
+        certificates to be accepted. Exploitable only when Tomcat is configured with
+        an OCSP responder for client certificate validation; this application has no
+        server.ssl.* configuration and performs no certificate-based authentication,
+        so the OCSP validation code path is never reached."
+
+    - id: "GHSA-rv64-5gf8-9qq8"
+      reason: "INEFFECTIVE_VULNERABILITY"
+      comment: "Improper output encoding in Apache Tomcat's JsonAccessLogValve allowing
+        log injection. Exploitable only when JsonAccessLogValve is configured as a
+        Tomcat access log handler; this application has no custom Valve definitions,
+        so JsonAccessLogValve is never instantiated and the vulnerable code path
+        is never reached."
+
+    - id: "GHSA-wmwf-9ccg-fff5"
+      reason: "INEFFECTIVE_VULNERABILITY"
+      comment: "Apache Tomcat path traversal vulnerability allowing bypass of security
+        constraints including WEB-INF protection. Exploitable only when Tomcat's
+        RewriteValve is configured with URL rewriting rules; this application uses
+        Spring MVC routing only and has no RewriteValve or rewrite.config, so the
+        vulnerable URL normalization code path is never reached."
+
+    - id: "GHSA-x4m4-345f-5h5g"
+      reason: "INEFFECTIVE_VULNERABILITY"
+      comment: "Apache Tomcat Kubernetes bearer token exposed in cluster membership
+        logs. Exploitable only when Tomcat's cloud membership component for
+        Kubernetes-based session clustering is enabled; this application has no
+        Tomcat clustering configuration and runs as a standalone instance, so the
+        cloud membership component is never activated."
+
+    - id: "GHSA-4773-3jfm-qmx3"
+      reason: "INEFFECTIVE_VULNERABILITY"
+      comment: "Spring MVC script template path traversal allowing disclosure of files
+        outside configured locations. Exploitable only when a JSR-223 scripting
+        engine (e.g. JRuby, Jython) is configured as a Spring MVC view technology
+        via ScriptTemplateConfigurer; this application uses Thymeleaf and JSP views
+        only with no ScriptTemplateConfigurer or scripting engine dependency, so
+        the vulnerable script view code path is never reached."
+
   rule_violations:
     - message: "commercial license LicenseRef-scancode-proprietary-license in Maven:org.aspectj:aspectjweaver:1.9.6."
       reason: "LICENSE_ACQUIRED_EXCEPTION"
