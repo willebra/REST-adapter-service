@@ -42,6 +42,7 @@ repositories {
 }
 
 ext {
+    set("thymeleaf.version", "3.1.4.RELEASE")
     set("java.version", "21")
     set("jdk.version", "21")
     set("project.build.sourceEncoding", "UTF-8")
