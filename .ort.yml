@@ -1,11 +1,36 @@
 ---
 package_configurations:
+- id: "Maven:org.niis.xrd4j:client:0.8.0"
+  path_excludes:
+  - pattern: "META-INF/3RD-PARTY-NOTICES.txt"
+    reason: "OTHER"
+    comment: "Third-party license notices bundled by NIIS inside the xrd4j JAR. These
+      describe components used by xrd4j itself and do not affect this project's license
+      obligations."
+
 - id: "Maven:org.niis.xrd4j:common:0.8.0"
   path_excludes:
   - pattern: "META-INF/3RD-PARTY-NOTICES.txt"
     reason: "OTHER"
-    comment: "Third-party license notices file bundled inside the dependency JAR. Not
-      part of the project source and does not affect the project's license obligations."
+    comment: "Third-party license notices bundled by NIIS inside the xrd4j JAR. These
+      describe components used by xrd4j itself and do not affect this project's license
+      obligations."
+
+- id: "Maven:org.niis.xrd4j:rest:0.8.0"
+  path_excludes:
+  - pattern: "META-INF/3RD-PARTY-NOTICES.txt"
+    reason: "OTHER"
+    comment: "Third-party license notices bundled by NIIS inside the xrd4j JAR. These
+      describe components used by xrd4j itself and do not affect this project's license
+      obligations."
+
+- id: "Maven:org.niis.xrd4j:server:0.8.0"
+  path_excludes:
+  - pattern: "META-INF/3RD-PARTY-NOTICES.txt"
+    reason: "OTHER"
+    comment: "Third-party license notices bundled by NIIS inside the xrd4j JAR. These
+      describe components used by xrd4j itself and do not affect this project's license
+      obligations."
 
 excludes:
   paths:
